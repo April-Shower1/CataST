@@ -1,8 +1,6 @@
 <div align="center">
 
-# CataST
-
-### A Calibrate-Then-Adapt Continual Learning Framework for Streaming Spatio-Temporal Prediction
+# CataST:A Calibrate-Then-Adapt Continual Learning Framework for Streaming Spatio-Temporal Prediction
 
 </div>
 
