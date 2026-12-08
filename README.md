@@ -4,8 +4,6 @@
 
 ### A Calibrate-Then-Adapt Continual Learning Framework for Streaming Spatio-Temporal Prediction
 
-<p><em>Supplementary material for an anonymous AAAI submission</em></p>
-
 </div>
 
 ## Introduction
