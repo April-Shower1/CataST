@@ -1,0 +1,74 @@
+{
+    "seed": 44,
+    "paral": 0,
+    "gpuid": 0,
+    "logname": "CataST",
+    "method": "CataST",
+    "load_first_year": 0,
+    "first_year_model_path": "",
+    "save_predictions": 1,
+    "prediction_save_dir": "",
+    "begin_year": 2011,
+    "end_year": 2017,
+    "dropout": 0.1,
+    "lr": 0.001,
+    "batch_size": 64,
+    "epoch": 200,
+    "y_len": 12,
+    "x_len": 12,
+    "data_process": 0,
+    "raw_data_path": "data/PEMS/RawData/",
+    "save_data_path": "data/PEMS/FastData/",
+    "graph_path": "data/PEMS/graph/",
+    "model_path": "log/PEMS/",
+    "model": {
+        "name": "CataST",
+        "input_len": 12,
+        "pred_len": 12,
+        "d_model": 192,
+        "in_channel": 12,
+        "out_channel": 12,
+        "hidden_channel": 192,
+        "dropout": 0.1
+    },
+    "anchor_based_shared_prior": {
+        "enabled": true,
+        "num_anchors": 64,
+        "svd_rank": 192,
+        "shared_prior_path": "shared_prior_anchors.pt",
+        "allow_random_anchor_coordinates": false,
+        "strict_anchor_coordinates": true,
+        "use_aligned_prior_coordinates": true,
+        "prior_injection_init_scale": 0.075,
+        "randomize_anchor_coordinates": false,
+        "random_anchor_coordinate_seed": 42,
+        "random_anchor_coordinate_std": 0.02
+    },
+    "anchor_guided_calibration": {
+        "num_heads": 4,
+        "dropout": 0.1,
+        "projection_activate": true,
+        "projection_dropout": 0.1
+    },
+    "local_residual": {
+        "enabled": true,
+        "zero_init": true,
+        "init_scale": 1.0
+    },
+    "anchor_conditioned_adaptation": {
+        "enabled": true,
+        "num_experts": 8,
+        "bottleneck_dim": 48,
+        "dispatch_mode": "sparse",
+        "top_k": 2
+    },
+    "continual": {
+        "enabled": true,
+        "freeze_backbone": true,
+        "freeze_shared_prior_representation": false,
+        "freeze_anchor_guided_calibration": true,
+        "freeze_predictor": false
+    },
+    "init": true,
+    "train": 1
+}

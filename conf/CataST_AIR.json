@@ -1,0 +1,72 @@
+{
+    "seed": 42,
+    "paral": 0,
+    "gpuid": 0,
+    "logname": "CataST",
+    "method": "CataST",
+    "load_first_year": 0,
+    "first_year_model_path": "",
+    "save_predictions": 1,
+    "prediction_save_dir": "",
+    "begin_year": 2016,
+    "end_year": 2019,
+    "dropout": 0.0,
+    "lr": 0.002,
+    "batch_size": 64,
+    "epoch": 200,
+    "y_len": 12,
+    "x_len": 12,
+    "data_process": 0,
+    "normalization": "split",
+    "raw_data_path": "data/AIR/RawData/",
+    "save_data_path": "data/AIR/FastData/",
+    "graph_path": "data/AIR/graph/",
+    "model_path": "log/AIR/",
+    "model": {
+        "name": "CataST",
+        "input_len": 12,
+        "pred_len": 12,
+        "d_model": 128,
+        "in_channel": 12,
+        "out_channel": 12,
+        "hidden_channel": 128,
+        "dropout": 0.1
+    },
+    "local_residual": {
+        "enabled": true,
+        "zero_init": true,
+        "init_scale": 1.0
+    },
+    "anchor_based_shared_prior": {
+        "enabled": true,
+        "num_anchors": 64,
+        "svd_rank": 256,
+        "shared_prior_path": "shared_prior_anchors.pt",
+        "allow_random_anchor_coordinates": false,
+        "strict_anchor_coordinates": true,
+        "use_aligned_prior_coordinates": true,
+        "prior_injection_init_scale": 0.001
+    },
+    "anchor_guided_calibration": {
+        "num_heads": 4,
+        "dropout": 0.1,
+        "projection_activate": false,
+        "projection_dropout": 0.1
+    },
+    "anchor_conditioned_adaptation": {
+        "enabled": true,
+        "num_experts": 8,
+        "bottleneck_dim": 32,
+        "top_k": 2,
+        "dispatch_mode": "sparse"
+    },
+    "continual": {
+        "enabled": true,
+        "freeze_backbone": true,
+        "freeze_shared_prior_representation": false,
+        "freeze_anchor_guided_calibration": true,
+        "freeze_predictor": false
+    },
+    "init": true,
+    "train": 1
+}

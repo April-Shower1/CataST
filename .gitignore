@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+data/
+log/
+run_logs/
+
+*.pt
+*.pth
+*.pkl
+*.npz
+*.npy
+
